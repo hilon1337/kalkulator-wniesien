@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+    <title>Kalkulator Wniesień</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <header class="header">
+
+            <div class="logo">
+                <img src="icon-198.png" alt="Logo Kalkulatora Wniesień">
+            </div>
+
+            <div class="header-text">
+                <h1>KALKULATOR WNIESIEŃ</h1>
+                <p>TRANSPORT • CASTORAMA</p>
+            </div>
+
+        </header>
+
+        <main>
+
+            <section class="card">
+                <h2>Elementy do wniesienia</h2>
+
+                <div class="field">
+                    <label for="plyty">Płyty GK / OSB (szt.)</label>
+                    <input type="number" id="plyty" min="0" step="1" value="0">
+                </div>
+
+                <div class="field">
+                    <label for="drzwi">Drzwi (szt.)</label>
+                    <input type="number" id="drzwi" min="0" step="1" value="0">
+                </div>
+
+                <div class="field">
+                    <label for="blaty">Blaty / elementy powyżej 2 m (szt.)</label>
+                    <input type="number" id="blaty" min="0" step="1" value="0">
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Parametry wniesienia</h2>
+
+                <div class="field">
+                    <label for="waga">Przedział wagowy ładunku</label>
+                    <select id="waga">
+                        <option value="0">Wybierz przedział wagowy</option>
+                        <option value="20">0–100 kg</option>
+                        <option value="40">101–200 kg</option>
+                        <option value="105">201–500 kg</option>
+                        <option value="160">501–800 kg</option>
+                        <option value="265">801–1300 kg</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="pietro">Kondygnacja docelowa</label>
+                    <select id="pietro">
+                        <option value="1">Parter</option>
+                        <option value="2">1 piętro</option>
+                        <option value="3">2 piętro</option>
+                        <option value="4">3 piętro</option>
+                        <option value="5">4 piętro</option>
+                        <option value="6">5 piętro</option>
+                        <option value="7">6 piętro</option>
+                        <option value="8">7 piętro</option>
+                        <option value="9">8 piętro</option>
+                        <option value="10">9 piętro</option>
+                        <option value="11">10 piętro</option>
+                    </select>
+                </div>
+
+                <div class="switch-field">
+                    <div>
+                        <strong>Piec / wkład kominkowy</strong>
+                        <p>Dodatkowa opłata 160 zł</p>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" id="piec">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="card result-card">
+                <h2>Podsumowanie</h2>
+
+                <div class="result-line">
+                    <span>Opłata wagowa</span>
+                    <strong id="wynikWaga">0,00 zł</strong>
+                </div>
+
+                <div class="result-line">
+                    <span>Opłata za kondygnacje elementów</span>
+                    <strong id="wynikKondygnacje">0,00 zł</strong>
+                </div>
+
+                <div class="result-line">
+                    <span>Opłata za elementy ponad 2 m</span>
+                    <strong id="wynikElementy">0,00 zł</strong>
+                </div>
+
+                <div class="result-line">
+                    <span>Piec / wkład kominkowy</span>
+                    <strong id="wynikPiec">0,00 zł</strong>
+                </div>
+
+                <div class="total">
+                    <span>ŁĄCZNIE DO ZAPŁATY</span>
+                    <strong id="wynikRazem">0,00 zł</strong>
+                </div>
+            </section>
+
+            <button id="reset" type="button">WYCZYŚĆ KALKULATOR</button>
+
+            <section class="card log-card">
+                <div class="log-header">
+                    <div>
+                        <h2>LOG OBLICZEŃ</h2>
+                        <p>Szczegółowe wyjaśnienie naliczonych opłat</p>
+                    </div>
+
+                    <div class="log-icon">Σ</div>
+                </div>
+
+                <div id="logObliczen" class="log-content"></div>
+            </section>
+
+        </main>
+
+        <footer>
+            KALKULATOR WNIESIEŃ
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
