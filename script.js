@@ -53,14 +53,19 @@ function oblicz() {
   const liczbaElementow =
     liczbaPlyt + liczbaDrzwi + liczbaBlatow;
 
+  // OBLICZENIA
+
   const oplataWaga = stawkaWagowa * kondygnacje;
 
+  // 20 zł za każdą kondygnację – tylko raz za całe zlecenie.
   const oplataKondygnacje = liczbaElementow > 0
     ? 20 * kondygnacje
     : 0;
 
+  // 5 zł za każdą sztukę elementu.
   const oplataElementy = liczbaElementow * 5;
 
+  // Piec kominkowy – 160 zł za kondygnację.
   const oplataPiec = pola.piec.checked
     ? 160 * kondygnacje
     : 0;
@@ -91,11 +96,7 @@ function oblicz() {
   // PODZIAŁ KWOTY
 
   const kwotaNetto = suma / 1.23;
-
-  // Kierowca: BRUTTO / 1,23 × 35%.
   const kwotaKierowcy = kwotaNetto * 0.35;
-
-  // Jarek: BRUTTO / 1,23 minus kwota kierowcy.
   const kwotaJarka = kwotaNetto - kwotaKierowcy;
 
   document.getElementById("wynikKierowca").textContent =
@@ -110,56 +111,56 @@ function oblicz() {
   log.innerHTML = "";
 
   dodajLinie(
-    `Stawka wagowa: ${stawkaWagowa} zł × ${kondygnacje} kondygnacje`,
+    `Opłata wagowa: ${stawkaWagowa} zł × ${kondygnacje} kondygnacje`,
     oplataWaga
   );
 
-  const opisPietra = pola.winda.checked
-    ? "Winda włączona – automatycznie parter + 1 piętro"
-    : `Wybrane piętro: ${pola.pietro.value} – razem ${kondygnacje} kondygnacje`;
-
   const informacja = document.createElement("div");
   informacja.className = "log-note";
-  informacja.textContent = opisPietra;
+  informacja.textContent = pola.winda.checked
+    ? "Winda włączona – parter + 1 piętro (2 kondygnacje)"
+    : `Wybrane piętro: ${pola.pietro.value} – razem ${kondygnacje} kondygnacje`;
+
   log.appendChild(informacja);
 
-  if (liczbaElementow > 0) {
-    dodajLinie(
-      `Opłata za kondygnacje: 20 zł × ${kondygnacje}`,
-      oplataKondygnacje
-    );
-  } else {
-    dodajLinie(
-      "Opłata kondygnacyjna za elementy – brak elementów",
-      0
-    );
-  }
+  // KAŻDY RODZAJ ELEMENTU POKAZUJEMY TYLKO RAZ.
 
   if (liczbaPlyt > 0) {
     dodajLinie(
-      `${liczbaPlyt} × płyty GK / OSB po 5 zł`,
+      `Płyty GK / OSB: ${liczbaPlyt} szt. × 5 zł`,
       liczbaPlyt * 5
     );
   }
 
   if (liczbaDrzwi > 0) {
     dodajLinie(
-      `${liczbaDrzwi} × drzwi po 5 zł`,
+      `Drzwi: ${liczbaDrzwi} szt. × 5 zł`,
       liczbaDrzwi * 5
     );
   }
 
   if (liczbaBlatow > 0) {
     dodajLinie(
-      `${liczbaBlatow} × blaty / elementy powyżej 2 m po 5 zł`,
+      `Blaty / elementy powyżej 2 m: ${liczbaBlatow} szt. × 5 zł`,
       liczbaBlatow * 5
     );
   }
 
-  dodajLinie(
-    `Łączna liczba elementów: ${liczbaElementow} × 5 zł`,
-    oplataElementy
-  );
+  // DODATKOWE 20 ZŁ ZA KONDYGNACJĘ ZA ELEMENTY.
+
+  if (liczbaElementow > 0) {
+    dodajLinie(
+      `Dodatkowa opłata za elementy: 20 zł × ${kondygnacje} kondygnacje`,
+      oplataKondygnacje
+    );
+  } else {
+    dodajLinie(
+      "Dodatkowa opłata za elementy – brak elementów",
+      0
+    );
+  }
+
+  // PIEC KOMINKOWY.
 
   if (pola.piec.checked) {
     dodajLinie(
@@ -169,6 +170,8 @@ function oblicz() {
   } else {
     dodajLinie("Piec kominkowy – wyłączony", 0);
   }
+
+  // ŁĄCZNA KWOTA.
 
   const logTotal = document.createElement("div");
   logTotal.className = "log-total";
