@@ -53,19 +53,16 @@ function oblicz() {
   const liczbaElementow =
     liczbaPlyt + liczbaDrzwi + liczbaBlatow;
 
-  // OBLICZENIA
+  // OPŁATY
 
   const oplataWaga = stawkaWagowa * kondygnacje;
 
-  // 20 zł za każdą kondygnację – tylko raz za całe zlecenie.
   const oplataKondygnacje = liczbaElementow > 0
     ? 20 * kondygnacje
     : 0;
 
-  // 5 zł za każdą sztukę elementu.
   const oplataElementy = liczbaElementow * 5;
 
-  // Piec kominkowy – 160 zł za kondygnację.
   const oplataPiec = pola.piec.checked
     ? 160 * kondygnacje
     : 0;
@@ -117,13 +114,12 @@ function oblicz() {
 
   const informacja = document.createElement("div");
   informacja.className = "log-note";
+
   informacja.textContent = pola.winda.checked
     ? "Winda włączona – parter + 1 piętro (2 kondygnacje)"
     : `Wybrane piętro: ${pola.pietro.value} – razem ${kondygnacje} kondygnacje`;
 
   log.appendChild(informacja);
-
-  // KAŻDY RODZAJ ELEMENTU POKAZUJEMY TYLKO RAZ.
 
   if (liczbaPlyt > 0) {
     dodajLinie(
@@ -146,8 +142,6 @@ function oblicz() {
     );
   }
 
-  // DODATKOWE 20 ZŁ ZA KONDYGNACJĘ ZA ELEMENTY.
-
   if (liczbaElementow > 0) {
     dodajLinie(
       `Dodatkowa opłata za elementy: 20 zł × ${kondygnacje} kondygnacje`,
@@ -160,8 +154,6 @@ function oblicz() {
     );
   }
 
-  // PIEC KOMINKOWY.
-
   if (pola.piec.checked) {
     dodajLinie(
       `Piec kominkowy: 160 zł × ${kondygnacje} kondygnacje`,
@@ -170,8 +162,6 @@ function oblicz() {
   } else {
     dodajLinie("Piec kominkowy – wyłączony", 0);
   }
-
-  // ŁĄCZNA KWOTA.
 
   const logTotal = document.createElement("div");
   logTotal.className = "log-total";

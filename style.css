@@ -17,9 +17,19 @@ body {
   margin: 0 auto;
 }
 
+/* NAGŁÓWEK I IKONA */
+
 .header {
   text-align: center;
   margin: 10px 0 25px;
+}
+
+.app-logo {
+  display: block;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin: 0 auto 15px;
 }
 
 .header h1 {
@@ -35,6 +45,8 @@ body {
   font-size: 14px;
   letter-spacing: 3px;
 }
+
+/* KARTY */
 
 .card {
   background: #1b2638;
@@ -53,6 +65,8 @@ body {
   text-align: center;
   letter-spacing: 1px;
 }
+
+/* POLA */
 
 .field {
   margin-bottom: 17px;
@@ -92,6 +106,8 @@ select:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+/* PRZEŁĄCZNIKI */
 
 .switch-row {
   display: flex;
@@ -158,6 +174,8 @@ select:disabled {
   transform: translateX(25px);
 }
 
+/* PODSUMOWANIE */
+
 .result-line {
   display: flex;
   justify-content: space-between;
@@ -199,6 +217,8 @@ select:disabled {
   color: #ffffff;
 }
 
+/* LOG */
+
 .log-card {
   margin-bottom: 20px;
 }
@@ -239,6 +259,8 @@ select:disabled {
   color: #f5c542;
   font-weight: bold;
 }
+
+/* PODZIAŁ KWOTY */
 
 .share-section {
   margin-top: 25px;
@@ -283,6 +305,8 @@ select:disabled {
   border: 1px solid #2bb875;
 }
 
+/* RESET */
+
 .reset-button {
   display: block;
   width: 100%;
@@ -309,6 +333,8 @@ footer {
   text-align: center;
 }
 
+/* TELEFONY */
+
 @media (max-width: 420px) {
   body {
     padding: 14px 9px;
@@ -320,5 +346,10 @@ footer {
 
   .result-line {
     font-size: 12px;
+  }
+
+  .app-logo {
+    width: 90px;
+    height: 90px;
   }
 }
