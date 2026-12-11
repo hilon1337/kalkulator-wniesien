@@ -5,10 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101827">
+
     <title>Kalkulator Wniesień</title>
-    <link rel="icon" href="icon-198.png">
+
+    <link rel="icon" type="image/png" href="icon-198.png">
+    <link rel="apple-touch-icon" href="icon-198.png">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <main class="container">
@@ -24,30 +28,32 @@
             </div>
         </header>
 
+        <!-- ELEMENTY -->
         <section class="card">
             <h2>Elementy do wniesienia</h2>
 
             <div class="field">
-                <label for="plyty">Płyty GK / OSB</label>
-                <input type="number" id="plyty" min="0" value="0">
+                <label for="plyty">Płyty GK / OSB – ilość sztuk</label>
+                <input type="number" id="plyty" min="0" step="1" value="0">
             </div>
 
             <div class="field">
-                <label for="drzwi">Drzwi</label>
-                <input type="number" id="drzwi" min="0" value="0">
+                <label for="drzwi">Drzwi – ilość sztuk</label>
+                <input type="number" id="drzwi" min="0" step="1" value="0">
             </div>
 
             <div class="field">
-                <label for="blaty">Blaty / elementy powyżej 2 m</label>
-                <input type="number" id="blaty" min="0" value="0">
+                <label for="blaty">Blaty / elementy powyżej 2 m – ilość sztuk</label>
+                <input type="number" id="blaty" min="0" step="1" value="0">
             </div>
         </section>
 
+        <!-- PARAMETRY WNIESIENIA -->
         <section class="card">
             <h2>Parametry wniesienia</h2>
 
             <div class="field">
-                <label for="waga">Przedział wagowy</label>
+                <label for="waga">Wybierz przedział wagowy</label>
                 <select id="waga">
                     <option value="20">0–100 kg</option>
                     <option value="40">101–200 kg</option>
@@ -58,7 +64,7 @@
             </div>
 
             <div class="field">
-                <label for="pietro">Piętro</label>
+                <label for="pietro">Wybierz piętro</label>
                 <select id="pietro">
                     <option value="1">Parter</option>
                     <option value="2">1. piętro</option>
@@ -66,25 +72,44 @@
                     <option value="4">3. piętro</option>
                     <option value="5">4. piętro</option>
                 </select>
+                <p id="floorInfo" class="field-info">
+                    Parter liczony jest jako 1 kondygnacja.
+                </p>
             </div>
 
-            <label class="checkbox-row">
-                <input type="checkbox" id="piec">
-                <span>Piec / wkład kominkowy (+160 zł za kondygnację)</span>
-            </label>
+            <!-- WINDA -->
+            <div class="elevator-box">
+                <label class="switch-label" for="winda">
+                    <span class="switch-text">
+                        <strong>WINDA</strong>
+                        <small>Automatycznie: parter + 1. piętro</small>
+                    </span>
+
+                    <input type="checkbox" id="winda">
+                    <span class="switch"></span>
+                </label>
+            </div>
+
+            <div class="field fireplace-field">
+                <label class="checkbox-label" for="piec">
+                    <input type="checkbox" id="piec">
+                    <span>Piec / wkład kominkowy (+160 zł za kondygnację)</span>
+                </label>
+            </div>
         </section>
 
+        <!-- PODSUMOWANIE -->
         <section class="card summary">
             <h2>Podsumowanie</h2>
 
             <div class="result-row">
                 <span>Opłata wagowa</span>
-                <strong id="wynikWaga">0,00 zł</strong>
+                <strong id="wynikWaga">20,00 zł</strong>
             </div>
 
             <div class="result-row">
-                <span>Opłata za kondygnacje elementów</span>
-                <strong id="wynikKondygnacje">0,00 zł</strong>
+                <span>Liczba kondygnacji</span>
+                <strong id="wynikKondygnacje">1</strong>
             </div>
 
             <div class="result-row">
@@ -99,20 +124,19 @@
 
             <div class="total-row">
                 <span>ŁĄCZNA KWOTA</span>
-                <strong id="wynikRazem">0,00 zł</strong>
+                <strong id="wynikRazem">20,00 zł</strong>
             </div>
+        </section>
+
+        <!-- LOG -->
+        <section class="card log-card">
+            <h2>LOG OBLICZEŃ</h2>
+            <div id="log"></div>
         </section>
 
         <button id="reset" class="reset-button">
             WYCZYŚĆ KALKULATOR
         </button>
-
-        <section class="card log-card">
-            <h2>LOG OBLICZEŃ</h2>
-            <div id="log">
-                <p>Wprowadź dane, aby zobaczyć szczegóły obliczeń.</p>
-            </div>
-        </section>
 
         <footer>
             KALKULATOR WNIESIEŃ • TRANSPORT CASTORAMA
@@ -121,5 +145,6 @@
     </main>
 
     <script src="script.js"></script>
+
 </body>
 </html>

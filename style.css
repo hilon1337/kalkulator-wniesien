@@ -18,11 +18,12 @@ body {
     margin: 0 auto;
 }
 
+/* NAGŁÓWEK */
+
 .header {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     text-align: center;
     gap: 16px;
     margin-bottom: 28px;
@@ -39,12 +40,12 @@ body {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    display: block;
 }
 
 .header-text h1 {
     font-size: 23px;
     font-weight: 900;
-    color: #ffffff;
     letter-spacing: 0.5px;
 }
 
@@ -55,6 +56,8 @@ body {
     font-weight: bold;
     letter-spacing: 2.5px;
 }
+
+/* KARTY */
 
 .card {
     background: #1b2638;
@@ -71,8 +74,10 @@ body {
     margin-bottom: 20px;
 }
 
+/* POLA */
+
 .field {
-    margin-bottom: 16px;
+    margin-bottom: 17px;
 }
 
 .field:last-child {
@@ -104,23 +109,110 @@ select:focus {
     border-color: #f5c542;
 }
 
-.checkbox-row {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    margin-top: 20px;
-    color: #ffffff;
-    font-size: 14px;
-    line-height: 1.4;
-    cursor: pointer;
+select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
 }
 
-.checkbox-row input {
+.field-info {
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+/* WINDA */
+
+.elevator-box {
+    background: #111c2c;
+    border: 1px solid #3b4a61;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 18px 0;
+}
+
+.switch-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.switch-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.switch-text strong {
+    color: #f5c542;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.switch-text small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.switch-label input {
+    display: none;
+}
+
+.switch {
+    flex-shrink: 0;
+    width: 48px;
+    height: 27px;
+    background: #475569;
+    border-radius: 30px;
+    position: relative;
+    transition: 0.2s;
+}
+
+.switch::before {
+    content: "";
+    position: absolute;
+    width: 21px;
+    height: 21px;
+    background: #ffffff;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: 0.2s;
+}
+
+.switch-label input:checked + .switch {
+    background: #f5c542;
+}
+
+.switch-label input:checked + .switch::before {
+    transform: translateX(21px);
+    background: #101827;
+}
+
+/* PIEC */
+
+.fireplace-field {
+    margin-top: 18px;
+}
+
+.checkbox-label {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.checkbox-label input {
     width: 19px;
     height: 19px;
     accent-color: #f5c542;
     flex-shrink: 0;
 }
+
+/* PODSUMOWANIE */
 
 .summary {
     border-color: #f5c542;
@@ -165,25 +257,7 @@ select:focus {
     white-space: nowrap;
 }
 
-.reset-button {
-    width: 100%;
-    height: 48px;
-    margin-bottom: 18px;
-    border: 1px solid #f5c542;
-    border-radius: 10px;
-    background: transparent;
-    color: #f5c542;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.reset-button:hover {
-    background: #f5c542;
-    color: #101827;
-}
+/* LOG */
 
 .log-card {
     background: #141f30;
@@ -217,6 +291,30 @@ select:focus {
     margin-top: 12px;
 }
 
+/* RESET */
+
+.reset-button {
+    width: 100%;
+    height: 48px;
+    margin-bottom: 18px;
+    border: 1px solid #f5c542;
+    border-radius: 10px;
+    background: transparent;
+    color: #f5c542;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reset-button:hover {
+    background: #f5c542;
+    color: #101827;
+}
+
+/* STOPKA */
+
 footer {
     text-align: center;
     color: #64748b;
@@ -224,6 +322,8 @@ footer {
     letter-spacing: 1.5px;
     padding: 10px 0 20px;
 }
+
+/* TELEFONY */
 
 @media (max-width: 360px) {
     .header-text h1 {
