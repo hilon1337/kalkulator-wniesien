@@ -1,217 +1,213 @@
 
-const plyty = document.getElementById("plyty");
-const drzwi = document.getElementById("drzwi");
-const blaty = document.getElementById("blaty");
+const pola = {
+  waga: document.getElementById("waga"),
+  pietro: document.getElementById("pietro"),
+  winda: document.getElementById("winda"),
+  plyty: document.getElementById("plyty"),
+  drzwi: document.getElementById("drzwi"),
+  blaty: document.getElementById("blaty"),
+  piec: document.getElementById("piec")
+};
 
-const waga = document.getElementById("waga");
-const pietro = document.getElementById("pietro");
-const winda = document.getElementById("winda");
-const piec = document.getElementById("piec");
+const formatuj = (kwota) =>
+  kwota.toLocaleString("pl-PL", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }) + " zł";
 
-const wynikWaga = document.getElementById("wynikWaga");
-const wynikKondygnacje = document.getElementById("wynikKondygnacje");
-const wynikElementy = document.getElementById("wynikElementy");
-const wynikPiec = document.getElementById("wynikPiec");
-const wynikRazem = document.getElementById("wynikRazem");
-
-const log = document.getElementById("log");
-const reset = document.getElementById("reset");
-const floorInfo = document.getElementById("floorInfo");
-
-let poprzedniePietro = pietro.value;
-
-// FORMATOWANIE KWOT
-function formatPLN(kwota) {
-    return kwota.toLocaleString("pl-PL", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    }) + " zł";
-}
-
-// OCHRONA PRZED UJEMNYMI I UŁAMKOWYMI ILOŚCIAMI
 function pobierzIlosc(pole) {
-    return Math.max(0, Math.floor(Number(pole.value) || 0));
+  return Math.max(0, Math.floor(Number(pole.value) || 0));
 }
 
-// OBSŁUGA WINDY
+function dodajLinie(opis, kwota) {
+  const linia = document.createElement("div");
+  linia.className = "log-line";
+
+  const opisElement = document.createElement("span");
+  opisElement.className = "log-description";
+  opisElement.textContent = opis;
+
+  const kwotaElement = document.createElement("strong");
+  kwotaElement.textContent = formatuj(kwota);
+
+  linia.append(opisElement, kwotaElement);
+  document.getElementById("log").appendChild(linia);
+}
+
 function ustawWinde() {
-
-    if (winda.checked) {
-        if (!pietro.disabled) {
-            poprzedniePietro = pietro.value;
-        }
-
-        pietro.value = "2";
-        pietro.disabled = true;
-
-        floorInfo.textContent =
-            "Winda aktywna – parter + 1. piętro (2 kondygnacje).";
-
-    } else {
-        pietro.disabled = false;
-        pietro.value = poprzedniePietro;
-
-        floorInfo.textContent =
-            "Parter liczony jest jako 1 kondygnacja.";
-    }
-
-    oblicz();
+  pola.pietro.disabled = pola.winda.checked;
+  oblicz();
 }
 
-// GŁÓWNE OBLICZENIA
 function oblicz() {
+  const stawkaWagowa = Number(pola.waga.value);
 
-    const liczbaPlyt = pobierzIlosc(plyty);
-    const liczbaDrzwi = pobierzIlosc(drzwi);
-    const liczbaBlatow = pobierzIlosc(blaty);
+  const kondygnacje = pola.winda.checked
+    ? 2
+    : Number(pola.pietro.value) + 1;
 
-    const stawkaWagowa = Number(waga.value);
+  const liczbaPlyt = pobierzIlosc(pola.plyty);
+  const liczbaDrzwi = pobierzIlosc(pola.drzwi);
+  const liczbaBlatow = pobierzIlosc(pola.blaty);
 
-    // KONDYGNACJE
-    const kondygnacje = winda.checked
-        ? 2
-        : Number(pietro.value);
+  const liczbaElementow =
+    liczbaPlyt + liczbaDrzwi + liczbaBlatow;
 
-    // LICZBA WSZYSTKICH ELEMENTÓW
-    const liczbaElementow =
-        liczbaPlyt + liczbaDrzwi + liczbaBlatow;
+  const oplataWaga = stawkaWagowa * kondygnacje;
 
-    // 1. OPŁATA WAGOWA
-    const oplataWaga = stawkaWagowa * kondygnacje;
+  const oplataKondygnacje = liczbaElementow > 0
+    ? 20 * kondygnacje
+    : 0;
 
-    // 2. OPŁATA KONDYGNACYJNA
-    // Naliczana tylko RAZ za całe zlecenie
-    const oplataKondygnacje = liczbaElementow > 0
-        ? 20 * kondygnacje
-        : 0;
+  const oplataElementy = liczbaElementow * 5;
 
-    // 3. OPŁATA ZA SZTUKI
-    // Każda płyta, drzwi i blat = 5 zł
-    const oplataSztuki = liczbaElementow * 5;
+  const oplataPiec = pola.piec.checked
+    ? 160 * kondygnacje
+    : 0;
 
-    // ŁĄCZNA OPŁATA ZA ELEMENTY
-    const oplataElementy =
-        oplataKondygnacje + oplataSztuki;
+  const suma =
+    oplataWaga +
+    oplataKondygnacje +
+    oplataElementy +
+    oplataPiec;
 
-    // 4. PIEC / WKŁAD KOMINKOWY
-    const oplataZaPiec = piec.checked
-        ? 160 * kondygnacje
-        : 0;
+  // PODSUMOWANIE
 
-    // 5. CAŁKOWITA KWOTA
-    const suma =
-        oplataWaga +
-        oplataElementy +
-        oplataZaPiec;
+  document.getElementById("wynikWaga").textContent =
+    formatuj(oplataWaga);
 
-    // WYŚWIETLANIE WYNIKÓW
-    wynikWaga.textContent = formatPLN(oplataWaga);
+  document.getElementById("wynikKondygnacje").textContent =
+    formatuj(oplataKondygnacje);
 
-    wynikKondygnacje.textContent = winda.checked
-        ? "2 (winda)"
-        : String(kondygnacje);
+  document.getElementById("wynikElementy").textContent =
+    formatuj(oplataElementy);
 
-    wynikElementy.textContent = formatPLN(oplataElementy);
+  document.getElementById("wynikPiec").textContent =
+    formatuj(oplataPiec);
 
-    wynikPiec.textContent = formatPLN(oplataZaPiec);
+  document.getElementById("wynikRazem").textContent =
+    formatuj(suma);
 
-    wynikRazem.textContent = formatPLN(suma);
+  // PODZIAŁ KWOTY
 
-    // LOG OBLICZEŃ
-    let trescLog = "";
+  const kwotaNetto = suma / 1.23;
 
-    trescLog += `
-        <div class="log-section">
-            <strong>1. Parametry wniesienia</strong>
-            Liczba kondygnacji: ${kondygnacje}<br>
-            Winda: ${winda.checked ? "TAK" : "NIE"}
-        </div>
-    `;
+  // Kierowca: BRUTTO / 1,23 × 35%.
+  const kwotaKierowcy = kwotaNetto * 0.35;
 
-    trescLog += `
-        <div class="log-section">
-            <strong>2. Opłata wagowa</strong>
-            ${formatPLN(stawkaWagowa)} × ${kondygnacje}
-            = ${formatPLN(oplataWaga)}
-        </div>
-    `;
+  // Jarek: BRUTTO / 1,23 minus kwota kierowcy.
+  const kwotaJarka = kwotaNetto - kwotaKierowcy;
 
-    trescLog += `
-        <div class="log-section">
-            <strong>3. Opłata za elementy</strong>
+  document.getElementById("wynikKierowca").textContent =
+    formatuj(kwotaKierowcy);
 
-            Płyty GK / OSB: ${liczbaPlyt} szt.<br>
-            Drzwi: ${liczbaDrzwi} szt.<br>
-            Blaty / elementy powyżej 2 m: ${liczbaBlatow} szt.<br>
+  document.getElementById("wynikJarek").textContent =
+    formatuj(kwotaJarka);
 
-            Wszystkie elementy: ${liczbaElementow} szt.<br><br>
+  // LOG – SZCZEGÓŁOWE WYLICZENIE
 
-            Opłata kondygnacyjna:
-            ${liczbaElementow > 0
-                ? `20 zł × ${kondygnacje} = ${formatPLN(oplataKondygnacje)}`
-                : "0,00 zł – brak elementów"}<br>
+  const log = document.getElementById("log");
+  log.innerHTML = "";
 
-            Opłata za sztuki:
-            ${liczbaElementow} × 5 zł = ${formatPLN(oplataSztuki)}<br><br>
+  dodajLinie(
+    `Stawka wagowa: ${stawkaWagowa} zł × ${kondygnacje} kondygnacje`,
+    oplataWaga
+  );
 
-            <strong>Razem za elementy: ${formatPLN(oplataElementy)}</strong>
-        </div>
-    `;
+  const opisPietra = pola.winda.checked
+    ? "Winda włączona – automatycznie parter + 1 piętro"
+    : `Wybrane piętro: ${pola.pietro.value} – razem ${kondygnacje} kondygnacje`;
 
-    trescLog += `
-        <div class="log-section">
-            <strong>4. Piec / wkład kominkowy</strong>
-            ${piec.checked
-                ? `160 zł × ${kondygnacje} = ${formatPLN(oplataZaPiec)}`
-                : "Nie wybrano – 0,00 zł"}
-        </div>
-    `;
+  const informacja = document.createElement("div");
+  informacja.className = "log-note";
+  informacja.textContent = opisPietra;
+  log.appendChild(informacja);
 
-    trescLog += `
-        <div class="log-total">
-            ŁĄCZNA KWOTA: ${formatPLN(suma)}
-        </div>
-    `;
+  if (liczbaElementow > 0) {
+    dodajLinie(
+      `Opłata za kondygnacje: 20 zł × ${kondygnacje}`,
+      oplataKondygnacje
+    );
+  } else {
+    dodajLinie(
+      "Opłata kondygnacyjna za elementy – brak elementów",
+      0
+    );
+  }
 
-    log.innerHTML = trescLog;
+  if (liczbaPlyt > 0) {
+    dodajLinie(
+      `${liczbaPlyt} × płyty GK / OSB po 5 zł`,
+      liczbaPlyt * 5
+    );
+  }
+
+  if (liczbaDrzwi > 0) {
+    dodajLinie(
+      `${liczbaDrzwi} × drzwi po 5 zł`,
+      liczbaDrzwi * 5
+    );
+  }
+
+  if (liczbaBlatow > 0) {
+    dodajLinie(
+      `${liczbaBlatow} × blaty / elementy powyżej 2 m po 5 zł`,
+      liczbaBlatow * 5
+    );
+  }
+
+  dodajLinie(
+    `Łączna liczba elementów: ${liczbaElementow} × 5 zł`,
+    oplataElementy
+  );
+
+  if (pola.piec.checked) {
+    dodajLinie(
+      `Piec kominkowy: 160 zł × ${kondygnacje} kondygnacje`,
+      oplataPiec
+    );
+  } else {
+    dodajLinie("Piec kominkowy – wyłączony", 0);
+  }
+
+  const logTotal = document.createElement("div");
+  logTotal.className = "log-total";
+
+  const logTotalOpis = document.createElement("span");
+  logTotalOpis.textContent = "RAZEM BRUTTO";
+
+  const logTotalKwota = document.createElement("strong");
+  logTotalKwota.textContent = formatuj(suma);
+
+  logTotal.append(logTotalOpis, logTotalKwota);
+  log.appendChild(logTotal);
 }
 
 // AUTOMATYCZNE PRZELICZANIE
-plyty.addEventListener("input", oblicz);
-drzwi.addEventListener("input", oblicz);
-blaty.addEventListener("input", oblicz);
 
-waga.addEventListener("change", oblicz);
-
-pietro.addEventListener("change", () => {
-    poprzedniePietro = pietro.value;
-    oblicz();
+Object.values(pola).forEach((pole) => {
+  pole.addEventListener("input", oblicz);
+  pole.addEventListener("change", oblicz);
 });
 
-piec.addEventListener("change", oblicz);
-winda.addEventListener("change", ustawWinde);
+// OBSŁUGA WINDY
 
-// CZYSZCZENIE KALKULATORA
-reset.addEventListener("click", () => {
+pola.winda.addEventListener("change", ustawWinde);
 
-    plyty.value = 0;
-    drzwi.value = 0;
-    blaty.value = 0;
+// RESET KALKULATORA
 
-    waga.value = "20";
-    pietro.value = "1";
-    poprzedniePietro = "1";
+document.getElementById("reset").addEventListener("click", () => {
+  pola.waga.value = "20";
+  pola.pietro.value = "0";
+  pola.winda.checked = false;
+  pola.plyty.value = "0";
+  pola.drzwi.value = "0";
+  pola.blaty.value = "0";
+  pola.piec.checked = false;
 
-    winda.checked = false;
-    piec.checked = false;
-
-    pietro.disabled = false;
-
-    floorInfo.textContent =
-        "Parter liczony jest jako 1 kondygnacja.";
-
-    oblicz();
+  ustawWinde();
 });
 
-// PIERWSZE OBLICZENIE
-oblicz();
+// START
+
+ustawWinde();
